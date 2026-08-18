@@ -1,0 +1,26 @@
+.card-custom {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  color: var(--light-text);
+  transition:
+    transform 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+}
+
+.card-custom:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-cyan);
+}
+
+.card-title-cyan {
+  color: var(--primary-cyan);
+}
+
+.badge-skill {
+  background-color: var(--dark-navy);
+  color: var(--primary-cyan);
+  border: 1px solid var(--border-glow);
+  font-size: 0.85rem;
+  margin: 3px;
+}

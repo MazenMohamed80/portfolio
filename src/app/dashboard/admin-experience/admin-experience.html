@@ -1,0 +1,6 @@
+<app-admin-experience-form />
+<div class="row g-4">
+  @for (ex of myExps; track ex) {
+    <app-admin-experience-card [myExper]="ex" />
+  }
+</div>

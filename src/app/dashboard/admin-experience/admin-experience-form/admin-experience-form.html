@@ -1,0 +1,92 @@
+@if (message) {
+  <div class="alert alert-primary alert-dismissible fade show" role="alert">
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <strong>{{ message }}</strong>
+  </div>
+
+  <script>
+    var alertList = document.querySelectorAll('.alert');
+    alertList.forEach(function (alert) {
+      new bootstrap.Alert(alert);
+    });
+  </script>
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold text-white mb-0">Work Experience</h3>
+  <button class="btn btn-cyan" data-bs-toggle="modal" data-bs-target="#addExperienceModal">
+    <i class="bi bi-plus-lg me-1"></i> Add Work Experience
+  </button>
+</div>
+
+<div class="modal fade" id="addExperienceModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content dashboard-card text-light">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold text-white">Add Work Experience</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form [formGroup]="addExperience" (ngSubmit)="createExperience()">
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label text-white">Job Title</label>
+              <input
+                type="text"
+                name="role"
+                class="form-control"
+                formControlName="jobTitle"
+                placeholder="Web Instructor"
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white">Company / Organization</label>
+              <input
+                type="text"
+                name="company"
+                class="form-control"
+                formControlName="company"
+                placeholder="3C School"
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white">Employment Type</label>
+              <input
+                type="text"
+                name="type"
+                class="form-control"
+                placeholder="Contract, Part-Time"
+                formControlName="employmentType"
+              />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-white">Date Range</label>
+              <input
+                type="text"
+                name="date"
+                class="form-control"
+                formControlName="dateRange"
+                placeholder="July 2026 – Present"
+              />
+            </div>
+            <div class="col-12">
+              <label class="form-label text-white">Responsibilities / Bullet Points</label>
+              <textarea
+                name="description"
+                class="form-control"
+                rows="3"
+                formControlName="bulletPoints"
+                placeholder="Enter bullet points..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-cyan" data-bs-dismiss="modal">Save Experience</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

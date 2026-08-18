@@ -1,0 +1,38 @@
+/* Individual Education Item Layout */
+.education-item {
+  border-bottom: 1px solid var(--border-glow);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Remove bottom border from the last item */
+.education-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+/* Typography Matching Original Style */
+.education-item .program-title {
+  color: #ffffff !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.card-subtitle-custom {
+  color: #a0aec0 !important; /* Slate gray text for institution */
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* Badges Matching Original Style */
+.education-item .badge-skill {
+  background-color: var(--dark-navy) !important;
+  color: var(--primary-cyan) !important;
+  border: 1px solid var(--border-glow) !important;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4em 0.7em;
+}

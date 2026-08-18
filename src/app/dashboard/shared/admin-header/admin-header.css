@@ -1,0 +1,113 @@
+
+/* src/styles.css */
+
+:root {
+  --primary-cyan: #08eefe;
+  --dark-obsidian: #030406;
+  --card-bg: #0b0e14;
+  --deep-navy: #042856;
+  --dark-navy: #00152f;
+  --light-text: #d0dcdc;
+  --border-glow: #1a202c;
+}
+
+html, body {
+  background-color: var(--dark-obsidian) !important;
+  color: var(--light-text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  background-color: var(--card-bg);
+  border-right: 1px solid var(--border-glow);
+  min-height: 100vh;
+}
+
+.nav-pills .nav-link {
+  color: var(--light-text);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  transition: all 0.2s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-pills .nav-link:hover,
+.nav-pills .nav-link.active {
+  background-color: var(--dark-navy);
+  color: var(--primary-cyan);
+  border: 1px solid var(--primary-cyan);
+}
+
+/* Cards & Modals */
+.dashboard-card {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-glow) !important;
+  border-radius: 8px;
+}
+
+.modal-content {
+  background-color: var(--card-bg) !important;
+  color: var(--light-text) !important;
+}
+
+/* Inputs & Form Controls */
+.form-control, .form-select {
+  background-color: var(--dark-obsidian) !important;
+  border: 1px solid var(--border-glow) !important;
+  color: #ffffff !important;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--dark-obsidian) !important;
+  border-color: var(--primary-cyan) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 8px rgba(8, 238, 254, 0.3) !important;
+}
+
+/* Action Buttons & Badges */
+.btn-cyan {
+  background-color: var(--primary-cyan) !important;
+  color: var(--dark-obsidian) !important;
+  font-weight: 600;
+}
+
+.btn-cyan:hover {
+  background-color: #00d2e0 !important;
+  color: var(--dark-obsidian) !important;
+}
+
+.btn-outline-cyan {
+  border: 1px solid var(--primary-cyan) !important;
+  color: var(--primary-cyan) !important;
+}
+
+.btn-outline-cyan:hover {
+  background-color: var(--primary-cyan) !important;
+  color: var(--dark-obsidian) !important;
+}
+
+.badge-skill {
+  background-color: var(--dark-navy);
+  color: var(--primary-cyan);
+  border: 1px solid var(--border-glow);
+  font-size: 0.85rem;
+}
+
+.btn-badge-delete {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0;
+  line-height: 1;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 0.15s ease-in-out;
+}
+
+.btn-badge-delete:hover {
+  color: #ff4d4d;
+}

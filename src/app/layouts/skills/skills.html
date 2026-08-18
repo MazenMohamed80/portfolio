@@ -1,0 +1,29 @@
+<section id="skills" class="py-5 bg-dark-card">
+  <div class="container py-4">
+    <h2 class="section-title">Skill Set</h2>
+    <div class="row g-4">
+      <!-- Technical Skills -->
+      <div class="col-lg-6">
+        <div class="card card-custom h-100 p-4">
+          <h4 class="mb-3 card-title-cyan">
+            <i class="bi bi-code-slash me-2"></i>Technical Skills
+          </h4>
+          @for (techSkill of techSkills; track techSkill) {
+            <app-tech-skills [skill]="techSkill" />
+          }
+        </div>
+      </div>
+      <!-- Software & Soft Skills -->
+      <div class="col-lg-6">
+        <div class="card card-custom h-100 p-4">
+          <h4 class="mb-3 card-title-cyan">
+            <i class="bi bi-tools me-2"></i>Software & Core Competencies
+          </h4>
+          @for (softSkill of softSkills; track softSkill) {
+            <app-soft-skills [skill]="softSkill" />
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

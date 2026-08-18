@@ -1,0 +1,14 @@
+<section id="experience" class="py-5">
+  <div class="container py-4">
+    <h2 class="section-title">Work Experience & Practical Training</h2>
+    <div class="row g-4">
+      @for (ex of myExps; track ex; let i = $index) {
+        @if (i % 2 == 0) {
+          <app-ex1 [skill]="ex" />
+        } @else {
+          <app-ex2 [skill]="ex" />
+        }
+      }
+    </div>
+  </div>
+</section>

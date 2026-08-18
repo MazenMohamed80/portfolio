@@ -1,0 +1,16 @@
+.navbar {
+  background-color: rgba(3, 4, 6, 0.95) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-glow);
+}
+
+.navbar-brand,
+.nav-link {
+  color: #ffffff !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-cyan) !important;
+  text-shadow: 0 0 8px rgba(8, 238, 254, 0.5);
+}

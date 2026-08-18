@@ -1,0 +1,59 @@
+<section id="projects" class="py-5 bg-dark-card">
+  <div class="container py-4">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="row row-cols-2 g-4">
+      @for (project of projects; track project) {
+        <app-project-card [myProj]="project" />
+      }
+    </div>
+  </div>
+</section>
+
+<!-- <div class="col-lg-6">
+        <div class="card card-custom h-100 p-4">
+          <h4 class="fw-bold text-white">Dern Support IT Technical Support Solution</h4>
+          <p class="card-subtitle-custom">Full-Stack Ticketing Application</p>
+          <p>
+            IT support platform handling customer problem tickets, appointment booking for individual/corporate clients, custom device collection/delivery workflows, and online payment integrations.
+          </p>
+          <div class="mt-auto">
+            <h6 class="fw-bold mb-2 text-white">Technologies Used:</h6>
+            <span class="badge badge-skill">Laravel</span>
+            <span class="badge badge-skill">Blade Engine</span>
+            <span class="badge badge-skill">Bootstrap</span>
+            <span class="badge badge-skill">Online Payment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card card-custom h-100 p-4">
+          <h4 class="fw-bold text-white">Berimbolo Security</h4>
+          <p class="card-subtitle-custom">Full-Stack Web Platform</p>
+          <p>
+            Order processing and service showcase platform for Berimbolo Security Company, managing client orders, product/service showcases, user authentication, and data validation.
+          </p>
+          <div class="mt-auto">
+            <h6 class="fw-bold mb-2 text-white">Technologies Used:</h6>
+            <span class="badge badge-skill">React.js</span>
+            <span class="badge badge-skill">Laravel</span>
+            <span class="badge badge-skill">Bootstrap</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card card-custom h-100 p-4">
+          <h4 class="fw-bold text-white">Tournament Scoring System</h4>
+          <p class="card-subtitle-custom">Web Application</p>
+          <p>
+            System dedicated to organizing participant data for an annual college tournament, featuring input validation, database communication, and error handling.
+          </p>
+          <div class="mt-auto">
+            <h6 class="fw-bold mb-2 text-white">Technologies Used:</h6>
+            <span class="badge badge-skill">PHP</span>
+            <span class="badge badge-skill">HTML</span>
+            <span class="badge badge-skill">Bootstrap</span>
+          </div>
+        </div>
+      </div> -->

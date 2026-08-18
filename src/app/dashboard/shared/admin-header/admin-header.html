@@ -1,0 +1,104 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar Navigation -->
+    <nav class="col-md-3 col-lg-2 d-md-block sidebar p-3">
+      <h4 class="fw-bold mb-4 text-white">
+        MAZEN<span style="color: var(--primary-cyan)">.ADMIN</span>
+      </h4>
+      <div
+        class="nav flex-column nav-pills"
+        id="v-pills-tab"
+        role="tablist"
+        aria-orientation="vertical"
+      >
+        <button
+          class="nav-link active"
+          id="v-pills-hero-tab"
+          data-bs-toggle="pill"
+          data-bs-target="#tab-hero"
+          type="button"
+          role="tab"
+          routerLink="/dashboard"
+        >
+          <i class="bi bi-person-badge me-2"></i> Hero & Bio
+        </button>
+        <button
+          class="nav-link"
+          id="v-pills-skills-tab"
+          data-bs-toggle="pill"
+          data-bs-target="#tab-skills"
+          type="button"
+          role="tab"
+          routerLink="skills"
+        >
+          <i class="bi bi-code-slash me-2"></i> Technical Skills
+        </button>
+        <button
+          class="nav-link"
+          id="v-pills-experience-tab"
+          data-bs-toggle="pill"
+          data-bs-target="#tab-experience"
+          type="button"
+          role="tab"
+          routerLink="experience"
+        >
+          <i class="bi bi-briefcase me-2"></i> Work Experience
+        </button>
+        <button
+          class="nav-link"
+          id="v-pills-projects-tab"
+          data-bs-toggle="pill"
+          data-bs-target="#tab-projects"
+          type="button"
+          role="tab"
+          routerLink="projects"
+        >
+          <i class="bi bi-folder-check me-2"></i> Featured Projects
+        </button>
+        <button
+          class="nav-link"
+          id="v-pills-education-tab"
+          data-bs-toggle="pill"
+          data-bs-target="#tab-education"
+          type="button"
+          role="tab"
+          routerLink="education"
+        >
+          <i class="bi bi-mortarboard me-2"></i> Education & Certs
+        </button>
+        <button
+          class="nav-link position-relative"
+          id="v-pills-messages-tab"
+          data-bs-toggle="pill"
+          data-bs-target="#tab-messages"
+          type="button"
+          role="tab"
+          routerLink="messages"
+        >
+          <i class="bi bi-envelope me-2"></i> Messages
+          @if (unreadNo) {
+            <span class="badge bg-danger rounded-pill position-absolute end-0 me-3">{{
+              unreadNo
+            }}</span>
+          }
+        </button>
+        <button
+          class="nav-link position-relative"
+          id="v-pills-messages-tab"
+          data-bs-toggle="pill"
+          data-bs-target="#tab-messages"
+          type="button"
+          role="tab"
+          routerLink=""
+        >
+          <i class="bi bi-house me-2"></i> Home
+        </button>
+      </div>
+    </nav>
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+      <div class="tab-content" id="v-pills-tabContent">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>

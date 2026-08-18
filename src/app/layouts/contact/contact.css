@@ -1,0 +1,60 @@
+.card-custom {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  color: var(--light-text);
+  transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+.card-custom:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-cyan);
+}
+
+.title-cyan {
+  color: var(--primary-cyan);
+}
+
+.btn-outline-cyan {
+  border: 2px solid var(--primary-cyan);
+  color: var(--primary-cyan);
+  font-weight: 600;
+}
+
+.btn-outline-cyan:hover {
+  background-color: var(--primary-cyan);
+  color: var(--dark-obsidian);
+  box-shadow: 0 0 15px rgba(8, 238, 254, 0.6);
+}
+
+.btn-accent {
+  background-color: var(--deep-navy);
+  color: #ffffff;
+  border: 1px solid var(--primary-cyan);
+  font-weight: 600;
+  box-shadow: 0 0 10px rgba(8, 238, 254, 0.2);
+}
+
+.btn-accent:hover {
+  background-color: var(--primary-cyan);
+  color: var(--dark-obsidian);
+  box-shadow: 0 0 15px rgba(8, 238, 254, 0.6);
+}
+
+.form-control {
+  background-color: var(--dark-obsidian);
+  border: 1px solid var(--border-glow);
+  color: #ffffff;
+}
+
+.form-control::placeholder {
+  color: var(--light-text);
+  opacity: 0.6;
+}
+
+.form-control:focus {
+  background-color: var(--dark-obsidian);
+  border-color: var(--primary-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(8, 238, 254, 0.3);
+}

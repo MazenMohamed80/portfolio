@@ -1,0 +1,31 @@
+<div class="col-lg-12">
+  <div class="card card-custom p-4 h-100">
+    <h4 class="mb-4 title-cyan">Contact Information</h4>
+    <div class="mb-3">
+      <p class="mb-1 text-secondary">Email</p>
+      <h6>
+        <a href="mailto:{{Me.email}}" class="text-white text-decoration-none">
+          {{ Me.email }}
+        </a>
+      </h6>
+    </div>
+    <div class="mb-3">
+      <p class="mb-1 text-secondary">Phone</p>
+      <h6>
+        <a href="tel:{{Me.phone}}" class="text-white text-decoration-none">
+          {{ Me.phone }}
+        </a>
+      </h6>
+    </div>
+    <div class="mb-3">
+      <p class="mb-1 text-secondary">Location</p>
+      <h6>{{ Me.location }}</h6>
+    </div>
+    <div class="mt-3">
+      <p class="mb-1 text-secondary">Social Profiles</p>
+      <a [href]="Me.linkedinURL" target="_blank" class="btn btn-outline-cyan btn-sm">
+        <i class="bi bi-linkedin me-1"></i> LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</div>

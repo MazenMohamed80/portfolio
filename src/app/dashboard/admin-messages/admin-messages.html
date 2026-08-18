@@ -1,0 +1,6 @@
+<app-admin-messages-me-form />
+@for (mess of messages; track mess) {
+  @if (!mess.isMe) {
+    <app-admin-messages-card [message]="mess" />
+  }
+}

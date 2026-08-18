@@ -1,0 +1,65 @@
+@if (notification) {
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <strong>{{ notification }}</strong>
+  </div>
+
+  <script>
+    var alertList = document.querySelectorAll('.alert');
+    alertList.forEach(function (alert) {
+      new bootstrap.Alert(alert);
+    });
+  </script>
+}
+<div class="col-lg-12">
+  <div class="card card-custom p-4 h-100">
+    <h4 class="fw-bold mb-4 text-white">Send Me a Message</h4>
+    <form [formGroup]="sendMessage" (ngSubmit)="message()">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label text-white">Your Name</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="name"
+            placeholder="John Doe"
+            required
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label text-white">Your Email</label>
+          <input
+            type="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="name@example.com"
+            required
+          />
+        </div>
+        <div class="col-12">
+          <label class="form-label text-white">Subject</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="subject"
+            placeholder="Project Inquiry"
+            required
+          />
+        </div>
+        <div class="col-12">
+          <label class="form-label text-white">Message</label>
+          <textarea
+            class="form-control"
+            rows="4"
+            placeholder="Your message here..."
+            formControlName="message"
+            required
+          ></textarea>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-accent w-100 py-2">Send Message</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

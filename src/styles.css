@@ -1,1 +1,274 @@
-/* You can add global styles to this file, and also import other style files */
+/* ==========================================
+   1. Design Tokens & Theme Variables
+   ========================================== */
+:root {
+  --primary-cyan: #08eefe;
+  --dark-obsidian: #030406;
+  --card-bg: #0b0e14;
+  --deep-navy: #042856;
+  --dark-navy: #00152f;
+  --light-text: #d0dcdc;
+  --border-glow: #1a202c;
+}
+
+/* ==========================================
+   2. Global Document & Typography Settings
+   ========================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--dark-obsidian) !important;
+  color: var(--light-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ==========================================
+   3. Shared Layout & Typography Utilities
+   ========================================== */
+.section-title {
+  position: relative;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+.section-title::after {
+  content: '';
+  width: 50px;
+  height: 4px;
+  background-color: var(--primary-cyan);
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--primary-cyan);
+}
+
+/* Card Containers (Public & Admin) */
+.bg-dark-card,
+.dashboard-card {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-glow) !important;
+  border-radius: 8px;
+  color: var(--light-text) !important;
+}
+
+.bg-dark-card p,
+.dashboard-card p,
+.bg-dark-card span,
+.dashboard-card span {
+  color: var(--light-text);
+}
+
+/* ==========================================
+   4. Contrast & Text Modifier Fixes
+   ========================================== */
+.text-secondary,
+.text-muted {
+  color: #a0aec0 !important; /* Brighter slate for high contrast subtitles */
+}
+
+.text-light {
+  color: #e2e8f0 !important;
+}
+
+/* ==========================================
+   5. Form Controls & Modals
+   ========================================== */
+.form-control,
+.form-select {
+  background-color: var(--dark-obsidian) !important;
+  border: 1px solid var(--border-glow) !important;
+  color: #ffffff !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--dark-obsidian) !important;
+  border-color: var(--primary-cyan) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 8px rgba(8, 238, 254, 0.3) !important;
+}
+
+/* Modals */
+.modal-content {
+  background-color: var(--card-bg) !important;
+  color: var(--light-text) !important;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--border-glow) !important;
+}
+
+/* ==========================================
+   6. Buttons & Interactive Elements
+   ========================================== */
+.btn-cyan {
+  background-color: var(--primary-cyan) !important;
+  color: var(--dark-obsidian) !important;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-cyan:hover {
+  background-color: #00d2e0 !important;
+  color: var(--dark-obsidian) !important;
+}
+
+.btn-outline-cyan {
+  border: 1px solid var(--primary-cyan) !important;
+  color: var(--primary-cyan) !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-outline-cyan:hover {
+  background-color: var(--primary-cyan) !important;
+  color: var(--dark-obsidian) !important;
+}
+
+/* ==========================================
+   7. Badges & Skill Tag Utility
+   ========================================== */
+.badge-skill {
+  background-color: var(--dark-navy) !important;
+  color: var(--primary-cyan) !important;
+  border: 1px solid var(--border-glow) !important;
+  font-size: 0.85rem;
+}
+
+.btn-badge-delete {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0;
+  line-height: 1;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 0.15s ease-in-out;
+}
+
+.btn-badge-delete:hover {
+  color: #ff4d4d;
+}
+
+/* src/styles.css */
+
+:root {
+  --primary-cyan: #08eefe;
+  --dark-obsidian: #030406;
+  --card-bg: #0b0e14;
+  --deep-navy: #042856;
+  --dark-navy: #00152f;
+  --light-text: #d0dcdc;
+  --border-glow: #1a202c;
+}
+
+html,
+body {
+  background-color: var(--dark-obsidian) !important;
+  color: var(--light-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  background-color: var(--card-bg);
+  border-right: 1px solid var(--border-glow);
+  min-height: 100vh;
+}
+
+.nav-pills .nav-link {
+  color: var(--light-text);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  transition: all 0.2s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-pills .nav-link:hover,
+.nav-pills .nav-link.active {
+  background-color: var(--dark-navy);
+  color: var(--primary-cyan);
+  border: 1px solid var(--primary-cyan);
+}
+
+/* Cards & Modals */
+.dashboard-card {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-glow) !important;
+  border-radius: 8px;
+}
+
+.modal-content {
+  background-color: var(--card-bg) !important;
+  color: var(--light-text) !important;
+}
+
+/* Inputs & Form Controls */
+.form-control,
+.form-select {
+  background-color: var(--dark-obsidian) !important;
+  border: 1px solid var(--border-glow) !important;
+  color: #ffffff !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--dark-obsidian) !important;
+  border-color: var(--primary-cyan) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 8px rgba(8, 238, 254, 0.3) !important;
+}
+
+/* Action Buttons & Badges */
+.btn-cyan {
+  background-color: var(--primary-cyan) !important;
+  color: var(--dark-obsidian) !important;
+  font-weight: 600;
+}
+
+.btn-cyan:hover {
+  background-color: #00d2e0 !important;
+  color: var(--dark-obsidian) !important;
+}
+
+.btn-outline-cyan {
+  border: 1px solid var(--primary-cyan) !important;
+  color: var(--primary-cyan) !important;
+}
+
+.btn-outline-cyan:hover {
+  background-color: var(--primary-cyan) !important;
+  color: var(--dark-obsidian) !important;
+}
+
+.badge-skill {
+  background-color: var(--dark-navy);
+  color: var(--primary-cyan);
+  border: 1px solid var(--border-glow);
+  font-size: 0.85rem;
+}
+
+.btn-badge-delete {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0;
+  line-height: 1;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 0.15s ease-in-out;
+}
+
+.btn-badge-delete:hover {
+  color: #ff4d4d;
+}

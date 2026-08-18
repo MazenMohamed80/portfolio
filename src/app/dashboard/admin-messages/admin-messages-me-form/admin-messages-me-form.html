@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3 class="fw-bold text-white mb-0">Received Messages</h3>
+  <button class="btn btn-cyan" data-bs-toggle="modal" data-bs-target="#editMe">
+    <i class="bi bi-plus-lg me-1"></i> Edit Contact Info
+  </button>
+</div>
+
+@if (message) {
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <strong>{{ message }}</strong>
+  </div>
+
+  <script>
+    var alertList = document.querySelectorAll('.alert');
+    alertList.forEach(function (alert) {
+      new bootstrap.Alert(alert);
+    });
+  </script>
+}
+<div class="modal fade" id="editMe" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content dashboard-card text-light">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold text-white">Edit Contact Info</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="editMe" (ngSubmit)="updateMe()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label text-secondary">Email</label>
+              <input type="text" class="form-control" formControlName="email" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label text-secondary">Phone</label>
+              <input type="email" class="form-control" formControlName="phone" />
+            </div>
+            <div class="col-12">
+              <label class="form-label text-secondary">Location</label>
+              <input type="text" class="form-control" formControlName="location" />
+            </div>
+            <div class="col-12">
+              <label class="form-label text-secondary">Linkedin URL</label>
+              <input type="text" class="form-control" formControlName="linkedinURL" />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+              Close
+            </button>
+            <button type="submit" class="btn btn-cyan" data-bs-dismiss="modal">
+              <i class="bi bi-reply me-1"></i> Update Contact
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

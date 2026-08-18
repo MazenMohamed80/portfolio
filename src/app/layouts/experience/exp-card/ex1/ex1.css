@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  background-color: var(--dark-obsidian);
+  color: var(--light-text);
+}
+.card-custom {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  color: var(--light-text);
+  transition:
+    transform 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+}
+
+.card-custom:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-cyan);
+}
+
+.card-custom p,
+.card-custom ul {
+  color: var(--light-text) !important;
+}
+
+.card-subtitle-custom {
+  color: var(--primary-cyan) !important;
+  font-weight: 500;
+}
+
+.border-left-cyan {
+  border-left: 4px solid var(--primary-cyan) !important;
+}
+
+.border-left-navy {
+  border-left: 4px solid var(--deep-navy) !important;
+}
+
+.badge-cyan {
+  background-color: var(--primary-cyan);
+}
+
+.badge-navy-bordered {
+  background-color: var(--dark-navy);
+  border: 1px solid var(--primary-cyan);
+}

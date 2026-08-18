@@ -1,0 +1,6 @@
+<app-admin-projects-form />
+<div class="row g-4 row-cols-2">
+  @for (project of projects; track $index) {
+    <app-admin-projects-card [project]="project" />
+  }
+</div>

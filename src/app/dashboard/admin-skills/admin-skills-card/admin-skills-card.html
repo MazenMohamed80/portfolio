@@ -1,0 +1,129 @@
+@if (message) {
+  <div class="alert alert-primary alert-dismissible fade show" role="alert">
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <strong>{{ message }}</strong>
+  </div>
+
+  <script>
+    var alertList = document.querySelectorAll('.alert');
+    alertList.forEach(function (alert) {
+      new bootstrap.Alert(alert);
+    });
+  </script>
+}
+<div class="col-lg-12">
+  <div class="dashboard-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="text-white fw-bold mb-0">{{ mySkill.category }}</h5>
+      <div>
+        <button
+          class="btn btn-sm btn-outline-cyan me-1"
+          data-bs-toggle="modal"
+          [attr.data-bs-target]="'#'+mySkill._id +'edit'"
+        >
+          <i class="bi bi-pencil"></i>
+        </button>
+        <button
+          type="submit"
+          class="btn btn-sm btn-outline-danger"
+          (click)="deleteCategory(mySkill._id)"
+        >
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      @for (badge of mySkill.badges; track badge) {
+        <span class="badge badge-skill p-2 d-inline-flex align-items-center gap-2">
+          <span>{{ badge }}</span>
+          <input type="hidden" name="badge" [value]="badge" />
+          <button
+            type="submit"
+            (click)="badgeRemove(badge, mySkill._id)"
+            class="btn-badge-delete"
+            title="Delete Bootstrap"
+          >
+            <i class="bi bi-x-circle-fill"></i>
+          </button>
+        </span>
+      }
+    </div>
+
+    <button
+      class="btn btn-sm btn-outline-cyan w-100"
+      data-bs-toggle="modal"
+      [attr.data-bs-target]="'#' + mySkill._id"
+    >
+      <i class="bi bi-plus"></i> Add Skill Badge
+    </button>
+  </div>
+</div>
+
+<div class="modal fade" id="{{ mySkill._id }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content dashboard-card text-light">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold text-white">Add Skill Item</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form [formGroup]="badgeForm" (ngSubmit)="badgeSubmit()">
+        <div class="modal-body">
+          <input type="hidden" formControlName="id" name="category_id" />
+          <div class="mb-3">
+            <label class="form-label text-white">Skill Name</label>
+            <input
+              type="text"
+              name="skill_name"
+              class="form-control"
+              formControlName="badge"
+              placeholder="e.g., React.js"
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-cyan" data-bs-dismiss="modal">Add Skill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="{{ mySkill._id + 'edit' }}" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content dashboard-card text-light">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold text-white">Edit Skill</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form [formGroup]="skillEditForm" (ngSubmit)="skillEdit()">
+        <div class="modal-body">
+          <input type="hidden" formControlName="id" name="category_id" />
+          <div class="mb-3">
+            <label class="form-label text-white">Skill Name</label>
+            <input
+              type="text"
+              name="skill_name"
+              class="form-control"
+              formControlName="category"
+              placeholder="e.g., Web Development"
+            />
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" [value]="mySkill.isTech" id="isTech" />
+            <label class="form-check-label" for="isTech"> The Skill is Technical Skill </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-cyan" data-bs-dismiss="modal">Update Skill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

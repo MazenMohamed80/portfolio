@@ -1,0 +1,7 @@
+<app-admin-skills-form />
+<div class="row g-4 row-cols-lg-2 row-cols-1">
+
+  @for (skill of skills; track skill) {
+    <app-admin-skills-card [mySkill]="skill" />
+  }
+</div>

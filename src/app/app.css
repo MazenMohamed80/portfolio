@@ -1,0 +1,117 @@
+:root {
+  --primary-cyan: #08eefe;
+  --dark-obsidian: #030406;
+  --card-bg: #0b0e14;
+  --deep-navy: #042856;
+  --dark-navy: #00152f;
+  --light-text: #d0dcdc;
+  --border-glow: #1a202c;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--dark-obsidian);
+  color: var(--light-text);
+  scroll-behavior: smooth;
+}
+
+/* Common Card & Title Classes */
+.section-title {
+  position: relative;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+.section-title::after {
+  content: '';
+  width: 50px;
+  height: 4px;
+  background-color: var(--primary-cyan);
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--primary-cyan);
+}
+
+.bg-dark-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-glow);
+}
+
+.card-custom {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  color: var(--light-text);
+  transition:
+    transform 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+}
+.card-custom:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-cyan);
+}
+.card-custom p,
+.card-custom ul {
+  color: var(--light-text) !important;
+}
+.card-subtitle-custom {
+  color: var(--primary-cyan) !important;
+  font-weight: 500;
+}
+
+.badge-skill {
+  background-color: var(--dark-navy);
+  color: var(--primary-cyan);
+  border: 1px solid var(--border-glow);
+  font-size: 0.85rem;
+  margin: 3px;
+}
+
+.border-left-cyan {
+  border-left: 4px solid var(--primary-cyan) !important;
+}
+.border-left-navy {
+  border-left: 4px solid var(--deep-navy) !important;
+}
+
+.btn-accent {
+  background-color: var(--deep-navy);
+  color: #ffffff;
+  border: 1px solid var(--primary-cyan);
+  font-weight: 600;
+  box-shadow: 0 0 10px rgba(8, 238, 254, 0.2);
+}
+.btn-accent:hover {
+  background-color: var(--primary-cyan);
+  color: var(--dark-obsidian);
+  box-shadow: 0 0 15px rgba(8, 238, 254, 0.6);
+}
+
+.btn-outline-cyan {
+  border: 2px solid var(--primary-cyan);
+  color: var(--primary-cyan);
+  font-weight: 600;
+}
+.btn-outline-cyan:hover {
+  background-color: var(--primary-cyan);
+  color: var(--dark-obsidian);
+  box-shadow: 0 0 15px rgba(8, 238, 254, 0.6);
+}
+
+.form-control {
+  background-color: var(--dark-obsidian);
+  border: 1px solid var(--border-glow);
+  color: #ffffff;
+}
+.form-control::placeholder {
+  color: var(--light-text);
+  opacity: 0.6;
+}
+.form-control:focus {
+  background-color: var(--dark-obsidian);
+  border-color: var(--primary-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(8, 238, 254, 0.3);
+}
